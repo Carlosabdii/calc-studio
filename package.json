@@ -1,0 +1,41 @@
+{
+  "name": "calc-studio",
+  "productName": "Calc Studio",
+  "version": "1.0.0",
+  "description": "Calculator with standard, scientific, programmer, date, graphing and unit converter modes",
+  "author": "Abdikarim Yusuf",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --arm64 --x64"
+  },
+  "build": {
+    "appId": "com.abdikarim.calcstudio",
+    "productName": "Calc Studio",
+    "files": [
+      "main.js",
+      "index.html",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Calc Studio",
+      "artifactName": "CalcStudio-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0"
+  }
+}
