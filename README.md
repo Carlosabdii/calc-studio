@@ -13,6 +13,17 @@ A desktop calculator for Windows with standard, scientific, programmer, date and
 - **Graphing**: up to 6 equations, variable sliders, pan and zoom, hover to read values
 - **Converters**: volume, length, weight, temperature, energy, area, speed, time, power, data, pressure, angle
 
+### Calculate Hub
+
+Payer, tariff and planning maths in AED. These modes are styled with the Calculate Hub design system: teal theme, IBM Plex type, and every result shown with its formula.
+
+- **Single value**: 29 calculators in Percent, Money (VAT, discount, margin, compound growth, loan), Dates (working days, notice and filing deadlines), RCM (tariff revision, escalation, DRG price, per diem, patient share, scenario compare, denial rate, net collection rate, days in A/R), Plan and Tools. Star any calculator to add it to Favourites.
+- **Bulk file**: apply an uplift, VAT, multiplier or rounding to every row of a CSV, preview the result and export it.
+- **Compare**: match two tariff versions by code and flag each line as Increase, Decrease, Unchanged, Missing or New, with the weighted change. Exports to CSV.
+- **Payer**: a contract register with notice deadlines and status (Active, Act in Nd, Notice date passed, Expired), plus a price check for net price and payment due date.
+- **Budget**: budget against actual for each line, with variance, usage bars, status and a next-year projection.
+- **Compress**: shrink images and bundle files into one ZIP for portal uploads, entirely offline.
+
 ## Run from source
 
 Requires Node.js 22 or later.

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calc Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="hub.css">
 <style>
 :root{
   --bg:#f4f5f7; --surface:#ffffff; --surface-2:#eceef2;
@@ -220,6 +224,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100vh;he
       <div id="keys" class="keys"></div>
     </section>
 
+    <section id="v-hub" class="view hub" hidden><div id="hub-root"></div></section>
+
     <section id="v-date" class="view" hidden>
       <div class="form-card">
         <div class="seg" role="tablist">
@@ -286,6 +292,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100vh;he
   <div id="scrim"></div>
 </div>
 
+<script src="hub.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -683,6 +690,8 @@ const CALC_MODES = new Set(['standard','scientific','programmer']);
 const NAV = [
   ['Calculator', [['standard','Standard'],['scientific','Scientific'],['programmer','Programmer'],
                   ['date','Date calculation'],['graphing','Graphing']]],
+  ['Calculate Hub', [['hub-single','Single value'],['hub-bulk','Bulk file'],['hub-compare','Compare'],
+                     ['hub-payer','Payer'],['hub-budget','Budget'],['hub-compress','Compress']]],
   ['Converter', Object.entries(CONV).map(([k, c]) => [k, c.name])],
 ];
 const MODE_NAMES = Object.fromEntries(NAV.flatMap(g => g[1]));
@@ -1446,7 +1455,9 @@ function setMode(id){
   $('#v-date').hidden = id !== 'date';
   $('#v-conv').hidden = !CONV[id];
   $('#v-graph').hidden = id !== 'graphing';
+  $('#v-hub').hidden = !id.startsWith('hub-');
   if (calc){ clearAll(); S.showBits = false; renderBar(); renderKeys(); renderCalc(); }
+  else if (id.startsWith('hub-')) Hub.render(id);
   else if (id === 'date') renderDate();
   else if (CONV[id]) setConvCat(id);
   else { renderEqList(); requestDraw(); }

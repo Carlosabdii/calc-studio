@@ -1,7 +1,7 @@
 {
   "name": "calc-studio",
   "productName": "Calc Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Calculator with standard, scientific, programmer, date, graphing and unit converter modes",
   "author": "Abdikarim Yusuf",
   "license": "MIT",
@@ -16,6 +16,8 @@
     "files": [
       "main.js",
       "index.html",
+      "hub.js",
+      "hub.css",
       "build/icon.png"
     ],
     "directories": {
